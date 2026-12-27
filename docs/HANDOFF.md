@@ -54,3 +54,11 @@ node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs in-stamp-duty
 ## 已知限制與下一步
 - 實際應納金額仍以交易價與各邦官方 Ready Reckoner / Circle Rate / Guidance Value 取其高者為準，且部分地方市政附加費與特殊契據（如贈與、抵押）另有費率。
 - 待 GH 發布員完成建倉、推送與 `directory-queue` 投遞；日後轉正移除 `Beta` 前需依規範通過 5 角色黑盒假人驗貨（Persona QA）並可視需要補齊全 18 語系 UI。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-27T02:49:01.432Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/in-stamp-duty（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/in-stamp-duty/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs in-stamp-duty --sync --queue` 投遞至 `webApps` 待合批收錄。
