@@ -99,7 +99,8 @@ const messages = {
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
     "updateFailed": "Update failed. Try again when online.",
-    "shareTemplate": "IN State Stamp Duty Estimate ({state})\nProperty Value: ₹{val}\nOwnership: {buyer}\nStamp Duty: ₹{stamp} ({stampPct}%)\nRegistration Fee: ₹{reg}\nTotal Govt. Charges: ₹{total} ({totalPct}%){savingsLine}\n(FY2025–2026 local estimate — not official legal/tax advice)"
+    "shareTemplate": "IN State Stamp Duty Estimate ({state})\nProperty Value: ₹{val}\nOwnership: {buyer}\nStamp Duty: ₹{stamp} ({stampPct}%)\nRegistration Fee: ₹{reg}\nTotal Govt. Charges: ₹{total} ({totalPct}%){savingsLine}\n(FY2025–2026 local estimate — not official legal/tax advice)",
+    "shareApp": "Share this app"
   },
   "hi": {
     "name": "हिन्दी",
@@ -197,7 +198,8 @@ const messages = {
     "latest": "आपके पास नवीनतम संस्करण है।",
     "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
     "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
-    "shareTemplate": "भारत स्टांप ड्यूटी अनुमान ({state})\nसंपत्ति मूल्य: ₹{val}\nस्वामित्व: {buyer}\nस्टांप ड्यूटी: ₹{stamp} ({stampPct}%)\nपंजीकरण शुल्क: ₹{reg}\nकुल सरकारी शुल्क: ₹{total} ({totalPct}%){savingsLine}\n(FY2025–2026 स्थानीय अनुमान — आधिकारिक कानूनी/कर सलाह नहीं)"
+    "shareTemplate": "भारत स्टांप ड्यूटी अनुमान ({state})\nसंपत्ति मूल्य: ₹{val}\nस्वामित्व: {buyer}\nस्टांप ड्यूटी: ₹{stamp} ({stampPct}%)\nपंजीकरण शुल्क: ₹{reg}\nकुल सरकारी शुल्क: ₹{total} ({totalPct}%){savingsLine}\n(FY2025–2026 स्थानीय अनुमान — आधिकारिक कानूनी/कर सलाह नहीं)",
+    "shareApp": "यह ऐप शेयर करें"
   }
 };
 
