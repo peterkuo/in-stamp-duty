@@ -1,0 +1,60 @@
+{
+  "slug": "in-stamp-duty",
+  "region": "IN",
+  "modelFamily": "M11",
+  "defaultLang": "en",
+  "themeColor": "#c2410c",
+  "bgColor": "#f7f7f4",
+  "displayNameEn": "IN State Stamp Duty Calc (India)",
+  "displayNameZh": "印度各邦房產印花稅試算",
+  "shortName": "IN Stamp Duty Calc",
+  "descriptionEn": "Calculate 2026 India property Stamp Duty & Registration Fees offline for Maharashtra Metro (6% Male / 5% Female + ₹30k reg cap), Delhi (6%/5%/4% + 1% reg), and Karnataka (>₹35L: 5% + 2% reg).",
+  "langs": ["en", "hi", "zh-TW"],
+  "presets": {
+    "mhMale1Cr": {
+      "state": "maharashtra_metro",
+      "propertyValueInr": "10000000.00",
+      "buyerGender": "male"
+    },
+    "mhFemale1Cr": {
+      "state": "maharashtra_metro",
+      "propertyValueInr": "10000000.00",
+      "buyerGender": "female"
+    },
+    "dlFemale1Cr": {
+      "state": "delhi",
+      "propertyValueInr": "10000000.00",
+      "buyerGender": "female"
+    },
+    "ka1Cr": {
+      "state": "karnataka",
+      "propertyValueInr": "10000000.00",
+      "buyerGender": "female"
+    }
+  },
+  "directoryNames": {
+    "en": "IN State Stamp Duty Calc (India)",
+    "zh-TW": "印度各邦房產印花稅試算",
+    "zh-CN": "印度各邦房产印花税计算",
+    "ja": "インド不動産印紙税計算",
+    "ko": "인도 부동산 인지세 계산기",
+    "es": "Impuesto de timbre (India)",
+    "pt": "Imposto de selo imobiliário (Índia)",
+    "fr": "Droits de timbre immobilier (Inde)",
+    "de": "Stempelsteuer-Rechner (Indien)",
+    "it": "Imposta di bollo immobiliare (India)",
+    "ru": "Гербовый сбор на жильё (Индия)",
+    "tr": "Emlak damga vergisi (Hindistan)",
+    "ar": "حاسبة رسوم الدمغة العقارية (الهند)",
+    "hi": "भारत स्टांप ड्यूटी कैलकुलेटर",
+    "bn": "ভারত স্ট্যাম্প ডিউটি ক্যালকুলেটর",
+    "id": "Kalkulator Bea Materai Properti (India)",
+    "vi": "Tính thuế trước bạ nhà đất (Ấn Độ)",
+    "th": "คำนวณอากรแสตมป์อสังหาฯ (อินเดีย)"
+  },
+  "lawScopeZh": "印度馬哈拉施特拉都會區（男/聯名 6%、女 5%＋登記費 1% 上限 ₹30,000）、德里（男 6%、聯名 5%、女 4%＋登記費 1%）與卡納塔克邦（>₹35L 印花稅 5%＋登記費 2%）2026 房產印花稅與登記費之桌機雙欄、手機觸控與 A4 列印",
+  "taskSummaryZh": "印度 2026 房產印花稅與登記費（馬哈拉施特拉都會區、德里、卡納塔克邦）即時試算、性別優惠比較、CSV 匯出與 A4 列印",
+  "phoneMinimumZh": "觸控目標 ≥ 44px，首屏即見 3 項核心 KPI 指標（印花稅＋登記費總計、印花稅、登記費）與完整明細",
+  "phoneReasonZh": "行動裝置快速試算印度主要邦別 2026 房產印花稅、女性減免與馬邦 ₹30,000 登記費上限",
+  "desktopReasonZh": "桌面瀏覽器核對 2026 印度各邦官方費率、女性買方省稅額與 A4 列印存檔"
+}

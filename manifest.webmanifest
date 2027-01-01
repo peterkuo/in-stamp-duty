@@ -1,22 +1,29 @@
 {
-  "name": "IN State Stamp Duty Calc",
-  "short_name": "Stamp Duty IN",
-  "lang": "en",
-  "start_url": "./",
+  "name": "IN State Stamp Duty Calc (India)",
+  "short_name": "IN Stamp Duty Calc",
+  "description": "Calculate 2026 India property Stamp Duty & Registration Fees offline for Maharashtra Metro (6% Male / 5% Female + ₹30k reg cap), Delhi (6%/5%/4% + 1% reg), and Karnataka (>₹35L: 5% + 2% reg).",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#f7f7f4",
+  "theme_color": "#c2410c",
   "icons": [
+    {
+      "src": "./icons/app-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
     {
       "src": "./icons/app-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "./icons/app-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

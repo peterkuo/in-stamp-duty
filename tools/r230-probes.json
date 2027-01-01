@@ -1,0 +1,169 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": null,
+    "grouped": [
+      "10,000,000.00",
+      null
+    ],
+    "min": "100",
+    "max": "1000000000000",
+    "extra": [
+      [
+        "3000000",
+        300000000
+      ],
+      [
+        "3000000.00",
+        300000000
+      ],
+      [
+        "10000000.00",
+        1000000000
+      ],
+      [
+        "1234567.89",
+        123456789
+      ],
+      [
+        "-1.00",
+        null
+      ],
+      [
+        "1000000.123",
+        null
+      ]
+    ],
+    "basis": "IN-STAMP-VALUE: Strict positive INR property value parser (1.00..10000000000.00, 2 decimal places / paise, ungrouped, unsigned)"
+  },
+  "fields": {
+    "stateField": {
+      "field": "state",
+      "outputId": "totalCostInr",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "karnataka",
+        70000000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "tamil_nadu",
+          null
+        ],
+        [
+          "MH",
+          null
+        ]
+      ],
+      "basis": "State schedule enum (maharashtra_metro / delhi / karnataka)"
+    },
+    "propertyValueField": {
+      "field": "propertyValueInr",
+      "outputId": "stampDutyInr",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "5000000.00",
+        30000000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "0.00",
+          null
+        ],
+        [
+          "-100.00",
+          null
+        ],
+        [
+          "10000000000.01",
+          null
+        ],
+        [
+          "10,000,000.00",
+          null
+        ],
+        [
+          "5000000.123",
+          null
+        ]
+      ],
+      "basis": "Property value in INR (1.00..10000000000.00, ungrouped, <=2dp)"
+    },
+    "buyerGenderField": {
+      "field": "buyerGender",
+      "outputId": "stampDutyRatePct",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "female",
+        5
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "other",
+          null
+        ],
+        [
+          "company",
+          null
+        ]
+      ],
+      "basis": "Buyer gender enum (male / female / joint)"
+    }
+  },
+  "boundaries": {
+    "mhReg30LakhCapFlag": {
+      "field": "propertyValueInr",
+      "outputId": "isRegFeeCapped",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "2999999.99",
+        false
+      ],
+      "at": [
+        "3000000.00",
+        true
+      ],
+      "after": [
+        "3000000.01",
+        true
+      ],
+      "basis": "Maharashtra registration cap threshold: >= ₹30,00,000.00 triggers ₹30,000 flat cap (isRegFeeCapped=true)"
+    },
+    "mhReg30LakhCapAmount": {
+      "field": "propertyValueInr",
+      "outputId": "regFeeInr",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "2999900.00",
+        2999900
+      ],
+      "at": [
+        "3000000.00",
+        3000000
+      ],
+      "after": [
+        "3000100.00",
+        3000000
+      ],
+      "basis": "Maharashtra 1% registration fee caps at ₹30,000.00 (3,000,000 paise) above ₹30,00,000.00"
+    }
+  }
+}

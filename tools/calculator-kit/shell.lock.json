@@ -1,0 +1,14 @@
+{
+  "shellVersion": "1.1.0-shell",
+  "slug": "in-stamp-duty",
+  "defaultLang": "en",
+  "accent": "#c2410c",
+  "accentSoft": "#fff7ed",
+  "hashes": {
+    "calc-shell.js": "b0179bcbbbf1a5904df55312889423a5b1330aedc36fe9255d317654d29b877f",
+    "sw.js": "d6654ece4074e0c970af80d7c5783ca09886d51c5c1e9eefc4b5e958e9d707fb",
+    "site.js": "b18c5632f84fc99443f1540dc42635b8009fdce519493ad64c593c85dc1cfbb4",
+    "download.js": "41005df6ab98095232f4d9b17c3c904689bad134f1b3dd9bd59d5ee248b26e10",
+    "style.css": "bf31b8cd5215eb910b5df20788e790e5ddafb2fcb02f2979db97b4fe51481658"
+  }
+}

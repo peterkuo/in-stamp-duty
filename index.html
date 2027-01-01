@@ -1,22 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="IN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="IN State Stamp Duty Calc — calculate property Stamp Duty (including female buyer rebates) and Registration Fees across major Indian states offline.">
+  <meta name="theme-color" content="#c2410c">
+  <meta name="description" content="Calculate 2026 India property Stamp Duty &amp; Registration Fees offline for Maharashtra Metro (6% Male / 5% Female + ₹30k reg cap), Delhi (6%/5%/4% + 1% reg), and Karnataka (&gt;₹35L: 5% + 2% reg).">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="IN State Stamp Duty Calc">
-  <meta property="og:description" content="Calculate property Stamp Duty, female buyer rebates, and Registration Fees across Maharashtra, Karnataka, Delhi, Tamil Nadu, UP, and Gujarat.">
-  <title>IN State Stamp Duty Calc</title>
+  <meta property="og:title" content="IN State Stamp Duty Calc (India)">
+  <meta property="og:description" content="Offline 2026 India property Stamp Duty &amp; Registration Fee calculator for Maharashtra Metro, Delhi, and Karnataka.">
+  <title>IN State Stamp Duty Calc (2026)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://taione.goatcounter.com; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/app-192.png">
+  <link rel="icon" href="./icons/app-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="./icons/app-180.png">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-shell.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
   <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
@@ -25,203 +29,184 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
+  <a class="skip-link" href="#main" data-text="skipToMain">Skip to calculator</a>
+  <main id="main">
     <header class="topbar">
       <div class="brand">
         <div class="title-row">
-          <strong id="appTitle">IN State Stamp Duty</strong>
-          <span class="region-badge" data-text="regionBadge">India · IN</span>
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <path d="M6 18V9.5L12 5l6 4.5V18M9.5 18v-5h5v5" fill="none"></path>
+          </svg>
+          <strong data-text="appName">IN State Stamp Duty 2026</strong>
         </div>
-        <span class="ver-wrap" dir="ltr">
-          <small id="version"></small>
-          <small class="beta-tag">· Beta</small>
-          <small class="byline">by TaiOne</small>
-        </span>
+        <span class="sub" data-text="appSub">Maharashtra Metro · Delhi · Karnataka · 2026 Stamp Duty &amp; Registration</span>
       </div>
       <div class="top-actions">
-        <select id="language" aria-label="Language"></select>
-        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+        <label class="sr-only" for="langSelect" data-text="langLabel">Language</label>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en" selected>EN</option>
+          <option value="hi">हिन्दी</option>
+          <option value="zh-TW">繁體中文</option>
+        </select>
+        <a id="offline" class="btn-ghost" href="./offline.html" download="in-stamp-duty-offline.html" data-text="offlineSave" data-title="offlineTitle">Offline version</a>
+        <button id="aboutBtn" type="button" class="btn-ghost" data-text="about">About</button>
       </div>
     </header>
 
-    <section class="card hero-card" aria-live="polite">
-      <div class="hero-head">
-        <span class="label" data-text="heroLabel">Estimated Stamp Duty + Registration</span>
-        <span id="rebatePill" class="status-pill" data-status="saved">Saves ₹0</span>
-      </div>
-      <div class="hero-metric">
-        <output id="totalOut" dir="ltr">₹0</output>
-        <span id="effRateOut" class="sub-metric num">0.00%</span>
-      </div>
-      <div class="hero-breakdown">
-        <div class="bd-item">
-          <span id="stampTitle" class="muted" data-text="stampLabel">Stamp Duty</span>
-          <strong id="stampOut" class="num" dir="ltr">₹0</strong>
-          <small id="stampSub" class="muted num"></small>
-        </div>
-        <div class="bd-item">
-          <span class="muted" data-text="regLabel">Registration Fee</span>
-          <strong id="regOut" class="num" dir="ltr">₹0</strong>
-          <small id="regSub" class="muted num"></small>
-        </div>
-      </div>
+    <div class="law-banner" role="note">
+      <span class="law-pill" data-text="lawBadge">India 2026: MH Metro 6%/5% + ₹30k Reg Cap · Delhi 6%/5%/4% + 1% Reg · Karnataka (&gt;₹35L) 5% + 2% Reg</span>
+    </div>
+
+    <div id="alertHost" class="alert-host" aria-live="polite"></div>
+
+    <section class="mobile-summary-strip" aria-label="India Stamp Duty Summary">
+      <div class="ms-item"><span data-text="msTotal">Total Cost</span><strong id="msTotalVal">₹6,30,000.00</strong></div>
+      <div class="ms-item"><span data-text="msStamp">Stamp Duty</span><strong id="msStampVal">₹6,00,000.00</strong></div>
+      <div class="ms-item"><span data-text="msReg">Reg. Fee</span><strong id="msRegVal">₹30,000.00</strong></div>
     </section>
 
-    <section class="card controls-card">
-      <div class="field">
-        <span class="label" data-text="stateLabel">State / Jurisdiction</span>
-        <div class="state-grid" role="group">
-          <button type="button" class="seg-btn" data-state="MH">
-            <strong data-text="stateMH">Maharashtra</strong>
-            <small data-text="stateMHSub">5–7% · ₹30k Reg Cap</small>
-          </button>
-          <button type="button" class="seg-btn" data-state="KA">
-            <strong data-text="stateKA">Karnataka</strong>
-            <small data-text="stateKASub">2–5% + Cess · 2% Reg</small>
-          </button>
-          <button type="button" class="seg-btn" data-state="DL">
-            <strong data-text="stateDL">Delhi</strong>
-            <small data-text="stateDLSub">4–6% · 2% F Rebate</small>
-          </button>
-          <button type="button" class="seg-btn" data-state="TN">
-            <strong data-text="stateTN">Tamil Nadu</strong>
-            <small data-text="stateTNSub">7% Duty · 4% Reg</small>
-          </button>
-          <button type="button" class="seg-btn" data-state="UP">
-            <strong data-text="stateUP">Uttar Pradesh</strong>
-            <small data-text="stateUPSub">6–7% · ₹1Cr Cap</small>
-          </button>
-          <button type="button" class="seg-btn" data-state="GJ">
-            <strong data-text="stateGJ">Gujarat</strong>
-            <small data-text="stateGJSub">4.9% · 0% F Reg</small>
-          </button>
+    <div class="calc-grid">
+      <section class="panel inputs-panel" aria-labelledby="inputsHeading">
+        <div class="section-head">
+          <h1 id="inputsHeading" data-text="inputsHeading">State, Property Value &amp; Buyer Profile (2026)</h1>
+          <button id="resetBtn" type="button" class="btn-sm" data-text="resetBtn">Reset</button>
         </div>
-      </div>
 
-      <div id="zoneField" class="field">
-        <span class="label" data-text="zoneLabel">Municipal / Local Zone</span>
-        <div id="mhZoneRow" class="zone-row" role="group">
-          <button type="button" class="mode-btn" data-mh-zone="mumbai" data-text="mhMumbai">Mumbai (MMR · 6%/5%)</button>
-          <button type="button" class="mode-btn" data-mh-zone="pune" data-text="mhPune">Pune / Nagpur (7%/6%)</button>
-          <button type="button" class="mode-btn" data-mh-zone="other" data-text="mhOther">Rest of MH (5%/4%)</button>
+        <div class="preset-row" role="group" aria-label="Quick scenarios">
+          <button type="button" class="chip" data-preset="mhMale1Cr" data-text="presetMhMale">MH Male ₹1Cr</button>
+          <button type="button" class="chip" data-preset="mhFemale1Cr" data-text="presetMhFemale">MH Female ₹1Cr</button>
+          <button type="button" class="chip" data-preset="dlFemale1Cr" data-text="presetDlFemale">Delhi Female ₹1Cr</button>
+          <button type="button" class="chip" data-preset="ka1Cr" data-text="presetKa">Karnataka ₹1Cr</button>
         </div>
-        <div id="dlZoneRow" class="zone-row zone-two" role="group" hidden>
-          <button type="button" class="mode-btn" data-dl-zone="mcd" data-text="dlMcd">MCD Standard (6%/4%)</button>
-          <button type="button" class="mode-btn" data-dl-zone="ndmc" data-text="dlNdmc">NDMC Area (5.5%/3.5%)</button>
-        </div>
-      </div>
 
-      <div class="field">
-        <span class="label" data-text="buyerLabel">Buyer Ownership</span>
-        <div class="buyer-row" role="group">
-          <button type="button" class="seg-btn" data-buyer="female">
-            <strong data-text="buyerFemale">Female (Sole)</strong>
-            <small data-text="buyerFemaleSub">Max state rebate</small>
-          </button>
-          <button type="button" class="seg-btn" data-buyer="joint">
-            <strong data-text="buyerJoint">Joint (M + F)</strong>
-            <small data-text="buyerJointSub">Blended where eligible</small>
-          </button>
-          <button type="button" class="seg-btn" data-buyer="male">
-            <strong data-text="buyerMale">Male / Other</strong>
-            <small data-text="buyerMaleSub">Standard rate</small>
-          </button>
-        </div>
-      </div>
-
-      <div class="field">
-        <div class="val-head">
-          <label for="propValue" class="label" data-text="valueLabel">Property Value (₹ Lakhs)</label>
-          <div class="preset-row" role="group" aria-label="Quick property presets">
-            <button type="button" class="pill-sm" data-preset="25">25L</button>
-            <button type="button" class="pill-sm" data-preset="50">50L</button>
-            <button type="button" class="pill-sm" data-preset="75">75L</button>
-            <button type="button" class="pill-sm" data-preset="100">1Cr</button>
-            <button type="button" class="pill-sm" data-preset="150">1.5Cr</button>
-            <button type="button" class="pill-sm" data-preset="200">2Cr</button>
+        <div class="fields-grid">
+          <div class="field field-wide">
+            <label for="state" data-text="lblState">State / Schedule</label>
+            <select id="state" name="state">
+              <option value="maharashtra_metro" data-text="stateMh" selected>Maharashtra Metro (5–6%)</option>
+              <option value="delhi" data-text="stateDl">Delhi (4–6% · 1% Reg)</option>
+              <option value="karnataka" data-text="stateKa">Karnataka (&gt;₹35L · 5%+2%)</option>
+            </select>
+            <small class="hint" data-text="hintState">Maharashtra Metro includes 1% Metro Cess and caps 1% registration at ₹30,000 (≥ ₹30L). Karnataka reflects &gt;₹35L base schedule.</small>
+          </div>
+          <div class="field field-wide">
+            <label for="propertyValueInr" data-text="lblValue">Property Value (INR)</label>
+            <input id="propertyValueInr" name="propertyValueInr" type="text" inputmode="decimal" autocomplete="off" value="10000000.00">
+            <small class="hint" data-text="hintValue">Higher of agreement value or circle / ready-reckoner rate (1.00–10,000,000,000.00 INR, ungrouped).</small>
+          </div>
+          <div class="field field-wide">
+            <label for="buyerGender" data-text="lblGender">Buyer Ownership / Gender</label>
+            <select id="buyerGender" name="buyerGender">
+              <option value="male" data-text="genderMale" selected>Male / Standard</option>
+              <option value="female" data-text="genderFemale">Female (Sole / All-F)</option>
+              <option value="joint" data-text="genderJoint">Joint (Male + Female)</option>
+            </select>
+            <small class="hint" data-text="hintGender">Women's rebate: -1% in Maharashtra (sole female); 4% female / 5% joint in Delhi; no gender rebate in Karnataka.</small>
           </div>
         </div>
-        <div class="stepper">
-          <button id="valDown" type="button" aria-label="-5 Lakhs">−5L</button>
-          <input id="propValue" type="number" inputmode="decimal" min="1" max="5000" step="1" value="75">
-          <button id="valUp" type="button" aria-label="+5 Lakhs">+5L</button>
+
+        <div class="storage-bar">
+          <label class="toggle-label">
+            <input id="saveToggle" type="checkbox">
+            <span data-text="saveToggle">Save in this browser</span>
+          </label>
+          <div class="clear-controls">
+            <button id="clearSavedBtn" type="button" class="btn-sm" hidden data-text="clearSaved">Clear saved data</button>
+            <button id="confirmClearBtn" type="button" class="btn-sm btn-danger" hidden data-text="confirmClear">Confirm clear?</button>
+            <button id="cancelClearBtn" type="button" class="btn-sm" hidden data-text="cancelBtn">Cancel</button>
+          </div>
         </div>
-        <input id="propRange" type="range" min="5" max="300" step="1" value="75" aria-label="Property value slider in Lakhs">
-        <small id="valEquiv" class="muted num"></small>
-      </div>
-    </section>
+      </section>
 
-    <section class="card compare-card">
-      <div class="compare-head">
-        <h2 class="compare-title" data-text="compareTitle">Ownership Comparison</h2>
-        <span id="compareSub" class="muted num"></span>
-      </div>
+      <section class="panel results-panel" aria-labelledby="resultsHeading">
+        <div class="section-head">
+          <h2 id="resultsHeading" data-text="resultsHeading">Stamp Duty &amp; Registration Estimate</h2>
+          <div class="action-row">
+            <button id="copyBtn" type="button" class="btn-sm" data-text="copyBtn">Copy</button>
+            <button id="csvBtn" type="button" class="btn-sm" data-text="csvBtn">Export CSV</button>
+            <button id="shareBtn" type="button" class="btn-sm" data-text="shareBtn">Share</button>
+            <button id="printBtn" type="button" class="btn-sm" data-text="printBtn">Print A4</button>
+          </div>
+        </div>
 
-      <div id="compareRows" class="compare-list"></div>
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
 
-      <div class="action-row">
-        <button id="shareBtn" type="button" class="btn-primary">
-          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          <span data-text="share">Share Result</span>
-        </button>
-        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
-      </div>
-      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+        <div class="kpi-grid">
+          <div class="kpi kpi-primary">
+            <span class="kpi-label" data-text="kpiTotal">Total Stamp Duty + Registration</span>
+            <strong id="kpiTotalVal" class="kpi-value">₹6,30,000.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiStamp">Stamp Duty</span>
+            <strong id="kpiStampVal" class="kpi-value">₹6,00,000.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiReg">Registration Fee</span>
+            <strong id="kpiRegVal" class="kpi-value">₹30,000.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiSavings">Savings vs Male Rate</span>
+            <strong id="kpiSavingsVal" class="kpi-value">₹0.00</strong>
+          </div>
+        </div>
+
+        <div class="breakdown-block">
+          <h3 data-text="breakdownHeading">Itemized 2026 Statutory Breakdown</h3>
+          <dl class="kv-list">
+            <div><dt data-text="rowStampRate">Applicable Stamp Duty Rate</dt><dd id="rowStampRateVal">—</dd></div>
+            <div><dt data-text="rowStampDuty">Stamp Duty Payable</dt><dd id="rowStampDutyVal">—</dd></div>
+            <div><dt data-text="rowRegFee">Registration Fee</dt><dd id="rowRegFeeVal">—</dd></div>
+            <div><dt data-text="rowRegPct">Effective Registration Rate</dt><dd id="rowRegPctVal">—</dd></div>
+            <div><dt data-text="rowTotalCost">Total Statutory Charges</dt><dd id="rowTotalCostVal">—</dd></div>
+            <div><dt data-text="rowEffTotal">Effective Total Charge Rate</dt><dd id="rowEffTotalVal">—</dd></div>
+            <div><dt data-text="rowMaleBaseline">Male Buyer Baseline (Same State)</dt><dd id="rowMaleBaselineVal">—</dd></div>
+            <div><dt data-text="rowSavings">Concession Saved vs Male</dt><dd id="rowSavingsVal">—</dd></div>
+            <div><dt data-text="rowTotalOutlay">Total Outlay (Property + Charges)</dt><dd id="rowTotalOutlayVal">—</dd></div>
+          </dl>
+        </div>
+
+        <p id="toastStatus" class="toast-status" role="status" aria-live="polite"></p>
+        <div id="manualCopyBox" class="manual-copy-box" hidden>
+          <div class="section-head">
+            <label for="manualCopyArea" data-text="manualCopyLabel">Clipboard blocked — select and copy the text below:</label>
+            <button id="closeManualCopyBtn" type="button" class="btn-sm" data-text="close">Close</button>
+          </div>
+          <textarea id="manualCopyArea" readonly rows="4"></textarea>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel sources-panel" aria-labelledby="sourcesHeading">
+      <h2 id="sourcesHeading" data-text="sourcesHeading">Legal Basis (2026) &amp; Scope Limits</h2>
+      <p class="caveat" data-text="caveatText"></p>
+      <ul class="source-list">
+        <li><a href="https://igrmaharashtra.gov.in/" target="_blank" rel="noopener noreferrer">Department of Registration &amp; Stamps, Maharashtra (IGR) — 2026 Metro Stamp Duty (6% Male / 5% Female) &amp; ₹30,000 Registration Cap</a></li>
+        <li><a href="https://doris.delhigovt.nic.in/" target="_blank" rel="noopener noreferrer">Government of NCT of Delhi (Revenue Department) — 2026 Stamp Duty (6% Male / 5% Joint / 4% Female) &amp; 1% Registration</a></li>
+        <li><a href="https://kaveri.karnataka.gov.in/" target="_blank" rel="noopener noreferrer">Department of Stamps &amp; Registration, Karnataka (Kaveri) — 2026 Schedule (&gt;₹35L: 5% Stamp Duty + 2% Registration)</a></li>
+      </ul>
     </section>
   </main>
 
-  <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help &amp; State Rules</h2>
-      <button id="close" aria-label="Close">×</button>
-    </form>
-
-    <section class="help-section">
-      <h3 data-text="rulesHeading">2025–2026 State Constants Used</h3>
-      <p data-text="rulesNote"></p>
-    </section>
-
-    <section class="help-section">
-      <h3 data-text="regionHeading">Applicable Region &amp; Disclaimer</h3>
-      <p data-text="regionNotice"></p>
-    </section>
-
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog-head">
+      <h2 id="aboutTitle" data-text="about">About</h2>
+      <button id="closeAboutBtn" type="button" class="btn-sm" data-text="close">Close</button>
+    </div>
+    <p data-text="aboutBody"></p>
+    <p class="meta-line">Rule Set: <code>in-stamp-duty-2026</code> · <span id="activeVersion">v004</span> · <a href="./LICENSE" dir="ltr">MIT License</a> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="in-stamp-duty.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
-    <h3>iPhone / iPad</h3>
-    <p data-text="installApple"></p>
-    <h3>Android</h3>
-    <p data-text="installAndroid"></p>
+    <div class="update-row">
+      <span data-text="browserUpdates">Automatic online updates</span>
+      <button id="update" type="button" class="btn-sm" hidden data-text="checkUpdate">Check for updates</button>
+      <span id="updateStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div id="versions" hidden>
+      <p id="versionNotice"></p>
+      <div id="pastVersions"></div>
+      <button id="allVersions" type="button" class="btn-sm" hidden></button>
+    </div>
     <!-- /web:install -->
-
-    <footer>
-      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
-      <p data-text="author"></p>
-      <div class="footer-links">
-        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=in-stamp-duty&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
-        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
-      </div>
-    </footer>
   </dialog>
-
-  <div id="toast" popover="manual" role="status" aria-live="polite">
-    <span id="toastText"></span>
-    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
-  </div>
 </body>
 </html>

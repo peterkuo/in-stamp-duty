@@ -1,0 +1,1053 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "in-stamp-duty",
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": null,
+      "grouped": [
+        "10,000,000.00",
+        null
+      ],
+      "min": "100",
+      "max": "1000000000000",
+      "extra": [
+        [
+          "3000000",
+          300000000
+        ],
+        [
+          "3000000.00",
+          300000000
+        ],
+        [
+          "10000000.00",
+          1000000000
+        ],
+        [
+          "1234567.89",
+          123456789
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "1000000.123",
+          null
+        ]
+      ],
+      "basis": "IN-STAMP-VALUE: Strict positive INR property value parser (1.00..10000000000.00, 2 decimal places / paise, ungrouped, unsigned)"
+    },
+    "fields": {
+      "stateField": {
+        "field": "state",
+        "outputId": "totalCostInr",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "karnataka",
+          70000000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "tamil_nadu",
+            null
+          ],
+          [
+            "MH",
+            null
+          ]
+        ],
+        "basis": "State schedule enum (maharashtra_metro / delhi / karnataka)"
+      },
+      "propertyValueField": {
+        "field": "propertyValueInr",
+        "outputId": "stampDutyInr",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "5000000.00",
+          30000000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0.00",
+            null
+          ],
+          [
+            "-100.00",
+            null
+          ],
+          [
+            "10000000000.01",
+            null
+          ],
+          [
+            "10,000,000.00",
+            null
+          ],
+          [
+            "5000000.123",
+            null
+          ]
+        ],
+        "basis": "Property value in INR (1.00..10000000000.00, ungrouped, <=2dp)"
+      },
+      "buyerGenderField": {
+        "field": "buyerGender",
+        "outputId": "stampDutyRatePct",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "female",
+          5
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "other",
+            null
+          ],
+          [
+            "company",
+            null
+          ]
+        ],
+        "basis": "Buyer gender enum (male / female / joint)"
+      }
+    },
+    "boundaries": {
+      "mhReg30LakhCapFlag": {
+        "field": "propertyValueInr",
+        "outputId": "isRegFeeCapped",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "2999999.99",
+          false
+        ],
+        "at": [
+          "3000000.00",
+          true
+        ],
+        "after": [
+          "3000000.01",
+          true
+        ],
+        "basis": "Maharashtra registration cap threshold: >= ₹30,00,000.00 triggers ₹30,000 flat cap (isRegFeeCapped=true)"
+      },
+      "mhReg30LakhCapAmount": {
+        "field": "propertyValueInr",
+        "outputId": "regFeeInr",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "2999900.00",
+          2999900
+        ],
+        "at": [
+          "3000000.00",
+          3000000
+        ],
+        "after": [
+          "3000100.00",
+          3000000
+        ],
+        "basis": "Maharashtra 1% registration fee caps at ₹30,000.00 (3,000,000 paise) above ₹30,00,000.00"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "O01",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "maharashtra_metro",
+        "propertyValueInr": "10000000.00",
+        "buyerGender": "male"
+      },
+      "expected": {
+        "stampDutyInr": 60000000,
+        "regFeeInr": 3000000,
+        "totalCostInr": 63000000,
+        "stampDutyRatePct": 6,
+        "regFeeEffectiveBps": 30,
+        "effectiveTotalBps": 630,
+        "savingsVsMaleInr": 0,
+        "totalOutlayInr": 1063000000,
+        "isRegFeeCapped": true
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: Maharashtra Metro ₹1Cr Male — MH Metro Male: 6% SD = 600,000 + capped reg 30,000 = 630,000"
+      ]
+    },
+    {
+      "id": "O02",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "maharashtra_metro",
+        "propertyValueInr": "10000000.00",
+        "buyerGender": "female"
+      },
+      "expected": {
+        "stampDutyInr": 50000000,
+        "regFeeInr": 3000000,
+        "totalCostInr": 53000000,
+        "stampDutyRatePct": 5,
+        "regFeeEffectiveBps": 30,
+        "effectiveTotalBps": 530,
+        "savingsVsMaleInr": 10000000,
+        "totalOutlayInr": 1053000000,
+        "isRegFeeCapped": true
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2: Maharashtra Metro ₹1Cr Female — MH Metro Female: 5% SD = 500,000 + capped reg 30,000 = 530,000; saves 100,000 vs male"
+      ]
+    },
+    {
+      "id": "O03",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "delhi",
+        "propertyValueInr": "10000000.00",
+        "buyerGender": "female"
+      },
+      "expected": {
+        "stampDutyInr": 40000000,
+        "regFeeInr": 10000000,
+        "totalCostInr": 50000000,
+        "stampDutyRatePct": 4,
+        "regFeeEffectiveBps": 100,
+        "effectiveTotalBps": 500,
+        "savingsVsMaleInr": 20000000,
+        "totalOutlayInr": 1050000000,
+        "isRegFeeCapped": false
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: Delhi ₹1Cr Female (no pasting fee) — Delhi Female: 4% SD = 400,000 + 1% reg 100,000 = 500,000 (no ₹100 pasting fee); saves 200,000 vs male"
+      ]
+    },
+    {
+      "id": "O04",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "delhi",
+        "propertyValueInr": "10000000.00",
+        "buyerGender": "joint"
+      },
+      "expected": {
+        "stampDutyInr": 50000000,
+        "regFeeInr": 10000000,
+        "totalCostInr": 60000000,
+        "stampDutyRatePct": 5,
+        "regFeeEffectiveBps": 100,
+        "effectiveTotalBps": 600,
+        "savingsVsMaleInr": 10000000,
+        "totalOutlayInr": 1060000000,
+        "isRegFeeCapped": false
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4: Delhi ₹1Cr Joint (no pasting fee) — Delhi Joint: 5% SD = 500,000 + 1% reg 100,000 = 600,000 (no ₹100 pasting fee); saves 100,000 vs male"
+      ]
+    },
+    {
+      "id": "O05",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "karnataka",
+        "propertyValueInr": "10000000.00",
+        "buyerGender": "female"
+      },
+      "expected": {
+        "stampDutyInr": 50000000,
+        "regFeeInr": 20000000,
+        "totalCostInr": 70000000,
+        "stampDutyRatePct": 5,
+        "regFeeEffectiveBps": 200,
+        "effectiveTotalBps": 700,
+        "savingsVsMaleInr": 0,
+        "totalOutlayInr": 1070000000,
+        "isRegFeeCapped": false
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5: Karnataka ₹1Cr Female (no 12% cess) — Karnataka Female: 5% SD = 500,000 + 2% reg 200,000 = 700,000 (no 12% cess, no gender rebate)"
+      ]
+    },
+    {
+      "id": "O06",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "maharashtra_metro",
+        "propertyValueInr": "10000000.00",
+        "buyerGender": "joint"
+      },
+      "expected": {
+        "stampDutyInr": 60000000,
+        "regFeeInr": 3000000,
+        "totalCostInr": 63000000,
+        "stampDutyRatePct": 6,
+        "savingsVsMaleInr": 0,
+        "isRegFeeCapped": true
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "Maharashtra Metro ₹1Cr Joint (same 6% as male) — MH Metro Joint gets no women concession: 6% SD + 30,000 reg = 630,000"
+      ]
+    },
+    {
+      "id": "O07",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "delhi",
+        "propertyValueInr": "10000000.00",
+        "buyerGender": "male"
+      },
+      "expected": {
+        "stampDutyInr": 60000000,
+        "regFeeInr": 10000000,
+        "totalCostInr": 70000000,
+        "stampDutyRatePct": 6,
+        "effectiveTotalBps": 700,
+        "savingsVsMaleInr": 0,
+        "isRegFeeCapped": false
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "Delhi ₹1Cr Male — Delhi Male: 6% SD = 600,000 + 1% reg 100,000 = 700,000"
+      ]
+    },
+    {
+      "id": "O08",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "karnataka",
+        "propertyValueInr": "10000000.00",
+        "buyerGender": "male"
+      },
+      "expected": {
+        "stampDutyInr": 50000000,
+        "regFeeInr": 20000000,
+        "totalCostInr": 70000000,
+        "stampDutyRatePct": 5,
+        "effectiveTotalBps": 700,
+        "savingsVsMaleInr": 0,
+        "isRegFeeCapped": false
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "Karnataka ₹1Cr Male — Karnataka Male: 5% SD + 2% reg = 700,000"
+      ]
+    },
+    {
+      "id": "O09",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "karnataka",
+        "propertyValueInr": "10000000.00",
+        "buyerGender": "joint"
+      },
+      "expected": {
+        "stampDutyInr": 50000000,
+        "regFeeInr": 20000000,
+        "totalCostInr": 70000000,
+        "stampDutyRatePct": 5,
+        "effectiveTotalBps": 700,
+        "savingsVsMaleInr": 0,
+        "isRegFeeCapped": false
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "Karnataka ₹1Cr Joint — Karnataka Joint: 5% SD + 2% reg = 700,000"
+      ]
+    },
+    {
+      "id": "O10",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "maharashtra_metro",
+        "propertyValueInr": "3000000.00",
+        "buyerGender": "male"
+      },
+      "expected": {
+        "stampDutyInr": 18000000,
+        "regFeeInr": 3000000,
+        "totalCostInr": 21000000,
+        "regFeeEffectiveBps": 100,
+        "effectiveTotalBps": 700,
+        "isRegFeeCapped": true
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "MH ₹30,00,000.00 exact cap threshold (Male) — MH ₹30L exact: 6% = 180,000 + 1% = 30,000 (hits cap) = 210,000"
+      ]
+    },
+    {
+      "id": "O11",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "maharashtra_metro",
+        "propertyValueInr": "2999999.00",
+        "buyerGender": "male"
+      },
+      "expected": {
+        "stampDutyInr": 17999994,
+        "regFeeInr": 2999999,
+        "totalCostInr": 20999993,
+        "isRegFeeCapped": false
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "MH ₹29,99,999.00 below cap (Male) — MH ₹29,99,999: 6% = 179,999.94 + 1% = 29,999.99 = 209,999.93"
+      ]
+    },
+    {
+      "id": "O12",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "maharashtra_metro",
+        "propertyValueInr": "3000001.00",
+        "buyerGender": "male"
+      },
+      "expected": {
+        "stampDutyInr": 18000006,
+        "regFeeInr": 3000000,
+        "totalCostInr": 21000006,
+        "isRegFeeCapped": true
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "MH ₹30,00,001.00 above cap (Male) — MH ₹30,00,001: 6% = 180,000.06 + capped 30,000 = 210,000.06"
+      ]
+    },
+    {
+      "id": "O13",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "maharashtra_metro",
+        "propertyValueInr": "2999999.99",
+        "buyerGender": "male"
+      },
+      "expected": {
+        "stampDutyInr": 18000000,
+        "regFeeInr": 3000000,
+        "totalCostInr": 21000000,
+        "isRegFeeCapped": false
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "MH ₹29,99,999.99 1 paisa below 30L threshold — 299999999*6/100=17999999.94->18000000; 1%=2999999.99->3000000; <30L so isRegFeeCapped=false"
+      ]
+    },
+    {
+      "id": "O14",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "maharashtra_metro",
+        "propertyValueInr": "3000000.01",
+        "buyerGender": "male"
+      },
+      "expected": {
+        "stampDutyInr": 18000000,
+        "regFeeInr": 3000000,
+        "totalCostInr": 21000000,
+        "isRegFeeCapped": true
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "MH ₹30,00,000.01 1 paisa above 30L threshold — 300000001*6/100=18000000.06->18000000; capped 3000000; >=30L so isRegFeeCapped=true"
+      ]
+    },
+    {
+      "id": "O15",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "maharashtra_metro",
+        "propertyValueInr": "2000000.00",
+        "buyerGender": "female"
+      },
+      "expected": {
+        "stampDutyInr": 10000000,
+        "regFeeInr": 2000000,
+        "totalCostInr": 12000000,
+        "regFeeEffectiveBps": 100,
+        "effectiveTotalBps": 600,
+        "savingsVsMaleInr": 2000000,
+        "isRegFeeCapped": false
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "MH ₹20,00,000 Female (uncapped 1% reg) — MH ₹20L Female: 5% = 100,000 + 1% = 20,000 = 120,000; saves 20,000"
+      ]
+    },
+    {
+      "id": "O16",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "maharashtra_metro",
+        "propertyValueInr": "2500000.00",
+        "buyerGender": "male"
+      },
+      "expected": {
+        "stampDutyInr": 15000000,
+        "regFeeInr": 2500000,
+        "totalCostInr": 17500000,
+        "effectiveTotalBps": 700,
+        "isRegFeeCapped": false
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "MH ₹25,00,000 Male (uncapped 1% reg) — MH ₹25L Male: 6% = 150,000 + 1% = 25,000 = 175,000"
+      ]
+    },
+    {
+      "id": "O17",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "maharashtra_metro",
+        "propertyValueInr": "5000000.00",
+        "buyerGender": "male"
+      },
+      "expected": {
+        "stampDutyInr": 30000000,
+        "regFeeInr": 3000000,
+        "totalCostInr": 33000000,
+        "regFeeEffectiveBps": 60,
+        "effectiveTotalBps": 660,
+        "isRegFeeCapped": true
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "MH ₹50,00,000 Male — MH ₹50L Male: 6% = 300,000 + 30,000 cap = 330,000 (6.60%)"
+      ]
+    },
+    {
+      "id": "O18",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "maharashtra_metro",
+        "propertyValueInr": "5000000.00",
+        "buyerGender": "female"
+      },
+      "expected": {
+        "stampDutyInr": 25000000,
+        "regFeeInr": 3000000,
+        "totalCostInr": 28000000,
+        "effectiveTotalBps": 560,
+        "savingsVsMaleInr": 5000000,
+        "isRegFeeCapped": true
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "MH ₹50,00,000 Female — MH ₹50L Female: 5% = 250,000 + 30,000 cap = 280,000; saves 50,000"
+      ]
+    },
+    {
+      "id": "O19",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "maharashtra_metro",
+        "propertyValueInr": "7500000.00",
+        "buyerGender": "female"
+      },
+      "expected": {
+        "stampDutyInr": 37500000,
+        "regFeeInr": 3000000,
+        "totalCostInr": 40500000,
+        "regFeeEffectiveBps": 40,
+        "effectiveTotalBps": 540,
+        "savingsVsMaleInr": 7500000,
+        "isRegFeeCapped": true
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "MH ₹75,00,000 Female — MH ₹75L Female: 5% = 375,000 + 30,000 cap = 405,000; saves 75,000"
+      ]
+    },
+    {
+      "id": "O20",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "maharashtra_metro",
+        "propertyValueInr": "25000000.00",
+        "buyerGender": "male"
+      },
+      "expected": {
+        "stampDutyInr": 150000000,
+        "regFeeInr": 3000000,
+        "totalCostInr": 153000000,
+        "regFeeEffectiveBps": 12,
+        "effectiveTotalBps": 612,
+        "isRegFeeCapped": true
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "MH ₹2,50,00,000 Male (2.5Cr luxury) — MH ₹2.5Cr Male: 6% = 1,500,000 + 30,000 cap = 1,530,000 (6.12%)"
+      ]
+    },
+    {
+      "id": "O21",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "maharashtra_metro",
+        "propertyValueInr": "50000000.00",
+        "buyerGender": "female"
+      },
+      "expected": {
+        "stampDutyInr": 250000000,
+        "regFeeInr": 3000000,
+        "totalCostInr": 253000000,
+        "regFeeEffectiveBps": 6,
+        "effectiveTotalBps": 506,
+        "savingsVsMaleInr": 50000000,
+        "isRegFeeCapped": true
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "MH ₹5,00,00,000 Female (5Cr luxury) — MH ₹5Cr Female: 5% = 2,500,000 + 30,000 cap = 2,530,000; saves 500,000"
+      ]
+    },
+    {
+      "id": "O22",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "delhi",
+        "propertyValueInr": "5000000.00",
+        "buyerGender": "female"
+      },
+      "expected": {
+        "stampDutyInr": 20000000,
+        "regFeeInr": 5000000,
+        "totalCostInr": 25000000,
+        "effectiveTotalBps": 500,
+        "savingsVsMaleInr": 10000000
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "Delhi ₹50,00,000 Female — Delhi ₹50L Female: 4% = 200,000 + 1% = 50,000 = 250,000; saves 100,000"
+      ]
+    },
+    {
+      "id": "O23",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "delhi",
+        "propertyValueInr": "5000000.00",
+        "buyerGender": "joint"
+      },
+      "expected": {
+        "stampDutyInr": 25000000,
+        "regFeeInr": 5000000,
+        "totalCostInr": 30000000,
+        "effectiveTotalBps": 600,
+        "savingsVsMaleInr": 5000000
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "Delhi ₹50,00,000 Joint — Delhi ₹50L Joint: 5% = 250,000 + 1% = 50,000 = 300,000; saves 50,000"
+      ]
+    },
+    {
+      "id": "O24",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "delhi",
+        "propertyValueInr": "5000000.00",
+        "buyerGender": "male"
+      },
+      "expected": {
+        "stampDutyInr": 30000000,
+        "regFeeInr": 5000000,
+        "totalCostInr": 35000000,
+        "effectiveTotalBps": 700,
+        "savingsVsMaleInr": 0
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "Delhi ₹50,00,000 Male — Delhi ₹50L Male: 6% = 300,000 + 1% = 50,000 = 350,000"
+      ]
+    },
+    {
+      "id": "O25",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "delhi",
+        "propertyValueInr": "20000000.00",
+        "buyerGender": "female"
+      },
+      "expected": {
+        "stampDutyInr": 80000000,
+        "regFeeInr": 20000000,
+        "totalCostInr": 100000000,
+        "savingsVsMaleInr": 40000000,
+        "isRegFeeCapped": false
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "Delhi ₹2,00,00,000 Female (uncapped 1% reg) — Delhi ₹2Cr Female: 4% = 800,000 + 1% = 200,000 = 1,000,000; saves 400,000"
+      ]
+    },
+    {
+      "id": "O26",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "delhi",
+        "propertyValueInr": "35000000.00",
+        "buyerGender": "joint"
+      },
+      "expected": {
+        "stampDutyInr": 175000000,
+        "regFeeInr": 35000000,
+        "totalCostInr": 210000000,
+        "savingsVsMaleInr": 35000000
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "Delhi ₹3,50,00,000 Joint — Delhi ₹3.5Cr Joint: 5% = 1,750,000 + 1% = 350,000 = 2,100,000"
+      ]
+    },
+    {
+      "id": "O27",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "karnataka",
+        "propertyValueInr": "4000000.00",
+        "buyerGender": "male"
+      },
+      "expected": {
+        "stampDutyInr": 20000000,
+        "regFeeInr": 8000000,
+        "totalCostInr": 28000000,
+        "effectiveTotalBps": 700,
+        "savingsVsMaleInr": 0
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "Karnataka ₹40,00,000 Male (>35L schedule) — KA ₹40L: 5% = 200,000 + 2% = 80,000 = 280,000"
+      ]
+    },
+    {
+      "id": "O28",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "karnataka",
+        "propertyValueInr": "7500000.00",
+        "buyerGender": "female"
+      },
+      "expected": {
+        "stampDutyInr": 37500000,
+        "regFeeInr": 15000000,
+        "totalCostInr": 52500000,
+        "effectiveTotalBps": 700,
+        "savingsVsMaleInr": 0
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "Karnataka ₹75,00,000 Female — KA ₹75L: 5% = 375,000 + 2% = 150,000 = 525,000"
+      ]
+    },
+    {
+      "id": "O29",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "karnataka",
+        "propertyValueInr": "15000000.00",
+        "buyerGender": "joint"
+      },
+      "expected": {
+        "stampDutyInr": 75000000,
+        "regFeeInr": 30000000,
+        "totalCostInr": 105000000,
+        "totalOutlayInr": 1605000000,
+        "savingsVsMaleInr": 0
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "Karnataka ₹1,50,00,000 Joint — KA ₹1.5Cr: 5% = 750,000 + 2% = 300,000 = 1,050,000"
+      ]
+    },
+    {
+      "id": "O30",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "karnataka",
+        "propertyValueInr": "50000000.00",
+        "buyerGender": "male"
+      },
+      "expected": {
+        "stampDutyInr": 250000000,
+        "regFeeInr": 100000000,
+        "totalCostInr": 350000000,
+        "effectiveTotalBps": 700
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "Karnataka ₹5,00,00,000 Male (5Cr luxury) — KA ₹5Cr: 5% = 2,500,000 + 2% = 1,000,000 = 3,500,000"
+      ]
+    },
+    {
+      "id": "O31",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "karnataka",
+        "propertyValueInr": "100.50",
+        "buyerGender": "male"
+      },
+      "expected": {
+        "stampDutyInr": 503,
+        "regFeeInr": 201,
+        "totalCostInr": 704
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "HALF_UP exact 0.5 paisa rounding — Karnataka ₹100.50 — 10050*5/100 = 502.5 -> HALF_UP 503 paise; 10050*2/100 = 201; total 704 paise"
+      ]
+    },
+    {
+      "id": "O32",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "delhi",
+        "propertyValueInr": "1000.50",
+        "buyerGender": "female"
+      },
+      "expected": {
+        "stampDutyInr": 4002,
+        "regFeeInr": 1001,
+        "totalCostInr": 5003
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "HALF_UP exact 0.5 paisa rounding — Delhi ₹1,000.50 Female — 100050*4/100 = 4002; 100050*1/100 = 1000.5 -> HALF_UP 1001; total 5003 paise"
+      ]
+    },
+    {
+      "id": "O33",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "delhi",
+        "propertyValueInr": "1234567.89",
+        "buyerGender": "female"
+      },
+      "expected": {
+        "stampDutyInr": 4938272,
+        "regFeeInr": 1234568,
+        "totalCostInr": 6172840,
+        "maleTotalCostInr": 8641975,
+        "savingsVsMaleInr": 2469135
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "Fractional INR ₹12,34,567.89 Delhi Female — 4%: 4938271.56->4938272; 1%: 1234567.89->1234568; total=6172840; male 6%=7407407+1234568=8641975"
+      ]
+    },
+    {
+      "id": "O34",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "in-stamp-duty-2026",
+      "input": {
+        "state": "maharashtra_metro",
+        "propertyValueInr": "1000000000.00",
+        "buyerGender": "male"
+      },
+      "expected": {
+        "stampDutyInr": 6000000000,
+        "regFeeInr": 3000000,
+        "totalCostInr": 6003000000,
+        "regFeeEffectiveBps": 0,
+        "effectiveTotalBps": 600,
+        "isRegFeeCapped": true
+      },
+      "sourceRefs": [
+        "https://igrmaharashtra.gov.in/"
+      ],
+      "derivation": [
+        "Ultra-high value ₹100Cr Maharashtra Metro Male — ₹100Cr MH Male: 6% = ₹6Cr + ₹30,000 cap = ₹6,00,30,000; 30000/1e9 = 0.003% -> 0 bps"
+      ]
+    }
+  ]
+}

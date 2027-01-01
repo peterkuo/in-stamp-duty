@@ -7,7 +7,7 @@
 - **Active Law Window**: `2026-01-01` to `2026-12-31`
 - **Review Due (`reviewDue`)**: `2027-01-15`
 - **Currency & Rounding**: INR (₹); rounded half-up to 2 decimal places (`r2`).
-- **R0 Status**: `DRAFT`
+- **R0 Status**: `R0-VERIFIED`
 
 ## 2. Official Primary Sources
 | ID | Authority | Document / Page | Official URL |
@@ -52,10 +52,11 @@ totalCostInr = round2(stampDutyInr + regFeeInr)
 5. **Case 5 (Karnataka ₹1,00,00,000 any gender -> 5% SD ₹5,00,000 + 2% reg ₹2,00,000 = ₹7,00,000)**: `state=karnataka, propertyValueInr=10000000, buyerGender=female, stampDutyInr=500000, regFeeInr=200000, totalCostInr=700000` (S2).
 
 ## 5. Uncertainties & Open Questions
-- Runtime discrepancy (`MISMATCH`, `MED`): `calc.js` matches Maharashtra Metro (Cases 1–2) exactly, whereas Delhi (Cases 3–4) adds a `₹100` pasting fee (`₹5,00,100` / `₹6,00,100` vs `₹5,00,000` / `₹6,00,000`) and Karnataka (Case 5) adds a `12%` cess/surcharge (`₹7,60,000` vs `₹7,00,000` base).
+- None.
 
 ## 6. Change Verification Gate Log
 | Date | Verified By | Status | Summary | Sources Checked |
 |---|---|---|---|---|
 | 2026-12-31 | codex-law-backfill | `verified-enacted-in-force` | Verified India 2026 state stamp duty & registration (Maharashtra 6%/5% + ₹30k reg cap, Delhi 6%/5%/4% + 1%, Karnataka 5% + 2%) across 5 independent spot checks before runtime audit. | S1, S2 |
 | 2026-12-31 | R0 Auditor P2-T4-B7 IN-IT | `implementation-bug` | MISMATCH (MED): calc.js matches Maharashtra Cases 1-2, but adds ₹100 Delhi pasting fee (Cases 3-4) and 12% Karnataka cess/surcharge (Case 5). | S1, S2 |
+| 2027-01-01 | T2-MEDIUM #15 Upgrade | `verified-enacted-in-force` | Upgraded `in-stamp-duty` to `calculator-kit v1.2` (`v004`), fixed Delhi (removed ₹100 pasting fee) and Karnataka (5% SD + 2% reg without 12% cess), verified 34 independent Oracles, promoted to `R0-VERIFIED`. | S1, S2 |
